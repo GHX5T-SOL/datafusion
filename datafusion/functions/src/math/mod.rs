@@ -40,6 +40,7 @@ pub mod power;
 pub mod random;
 pub mod round;
 pub mod signum;
+pub mod sqrt;
 pub mod trunc;
 
 // Create UDFs
@@ -202,14 +203,7 @@ make_math_unary_udf!(
     super::bounds::unbounded_bounds,
     super::get_sinh_doc
 );
-make_math_unary_udf!(
-    SqrtFunc,
-    sqrt,
-    sqrt,
-    super::sqrt_order,
-    super::bounds::sqrt_bounds,
-    super::get_sqrt_doc
-);
+make_udf_function!(sqrt::SqrtFunc, sqrt);
 make_math_unary_udf!(
     TanFunc,
     tan,
